@@ -1,7 +1,7 @@
 import re 
 from typing import Dict, Any
 
-class YoutubeURLValidator:
+class YouTubeURLValidator:
     """
     Validates youtube url formats and extracts 11-character video_id
     """

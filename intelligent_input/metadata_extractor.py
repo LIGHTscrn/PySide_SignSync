@@ -1,7 +1,7 @@
 import yt_dlp
 from typing import Dict, Any
 
-class YoutubeMetadataExtractor:
+class YouTubeMetadataExtractor:
     """
     Extarcts high-level metadata
     """

@@ -1,5 +1,5 @@
-from .url_validator import YoutubeURLValidator
-from .metadata_extractor import YoutubeMetadataExtractor
+from .url_validator import YouTubeURLValidator
+from .metadata_extractor import YouTubeMetadataExtractor
 
 
-__all__ = ["YoutubeURLValidator", "YoutubeMetadataExtractor"]
+__all__ = ["YouTubeURLValidator", "YouTubeMetadataExtractor"]
