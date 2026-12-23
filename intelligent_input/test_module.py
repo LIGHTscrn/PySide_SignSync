@@ -15,9 +15,9 @@ from url_validator import YoutubeURLValidator
 
 validator = YoutubeURLValidator()
 
-result = validator.validate(Shortened_link)
+validated_output = validator.validate(Shortened_link)
 
-print(result)
+print(f"{validated_output=}")
 
 from metadata_extractor import YoutubeMetadataExtractor 
 
@@ -25,4 +25,4 @@ extractor = YoutubeMetadataExtractor()
 
 metadata = extractor.extract(Shortened_link)
 
-print(metadata)
+print(f"{metadata=}")
