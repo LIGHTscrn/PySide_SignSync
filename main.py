@@ -60,7 +60,9 @@ class SignSyncApp(QMainWindow):
 
             metadata = extractor.extract(normalized_url)
 
-        
+            if metadata.get("success") is not True:
+                self.url_input.setPlaceholderText("Error extraction metadata from URL")
+
 
         
     
