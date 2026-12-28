@@ -48,7 +48,7 @@ class SignSyncApp(QMainWindow):
         text = self.url_input.text()
 
         if not text:
-            self.url_input.setText("Enter URL here...")
+            self.url_input.setPlaceholderText("Enter URL here...")
 
         validator = YouTubeURLValidator()
         extractor = YouTubeMetadataExtractor()
