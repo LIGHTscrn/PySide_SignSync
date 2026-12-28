@@ -10,6 +10,8 @@ if sys.platform.startswith('linux'):
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton
 from PySide6.QtCore import QSize
 
+from intelligent_input import YouTubeURLValidator, YouTubeMetadataExtractor
+
 class SignSyncApp(QMainWindow):
 
     def __init__(self):
@@ -44,6 +46,12 @@ class SignSyncApp(QMainWindow):
     
     def process_url(self):
         text = self.url_input.text()
+
+        if not text:
+            self.url_input.setText("Enter URL here...")
+
+        validator = YouTubeURLValidator()
+        extractor = YouTubeMetadataExtractor()
 
 
 
