@@ -46,15 +46,24 @@ class SignSyncApp(QMainWindow):
     
     def process_url(self):
         text = self.url_input.text()
-
         if not text:
             self.url_input.setPlaceholderText("Enter URL here...")
 
         validator = YouTubeURLValidator()
         validation_result = validator.validate(text)
-        if not validation_result["valid"]:
+        if validation_result["valid"] is False:
             self.url_input.setPlaceholderText("Error parsing URL")
         
+        elif validation_result["valid"] is True:
+            extractor = YouTubeMetadataExtractor()
+            normalized_url = validation_result["normalized_url"]
+
+            metadata = extractor.extract(normalized_url)
+
+        
+
+        
+    
 
 
 
