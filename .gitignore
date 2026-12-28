@@ -1,1 +1,5 @@
 .venv
+.python-version
+Journal.txt
+pyproject.toml
+reference.pyproject
