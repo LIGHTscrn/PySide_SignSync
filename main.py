@@ -7,7 +7,7 @@ if sys.platform.startswith('linux'):
     os.environ["GDK_BACKEND"] = "x11"
 
 
-from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout
+from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton
 from PySide6.QtCore import QSize
 
 class SignSyncApp(QMainWindow):
@@ -21,7 +21,32 @@ class SignSyncApp(QMainWindow):
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
     
-        main_layout = QVBoxLayout()
+        main_layout = QVBoxLayout(central_widget)
+
+        row1 = self.get_row1()
+        main_layout.addLayout(row1)
+    
+    def get_row1(self) -> QHBoxLayout:
+        row_layout = QHBoxLayout()
+
+        self.label = QLabel("URL:")
+        self.url_input = QLineEdit("")
+        self.fetch_btn = QPushButton("Fetch")
+
+        self.url_input.returnPressed.connect(self.process_url)
+        self.fetch_btn.clicked.connect(self.process_url)
+
+        row_layout.addWidget(self.label)
+        row_layout.addWidget(self.url_input)
+        row_layout.addWidget(self.fetch_btn)
+
+        return row_layout
+    
+    def process_url(self):
+        text = self.url_input.text()
+
+
+
 
 app = QApplication(sys.argv)
 window = SignSyncApp()
