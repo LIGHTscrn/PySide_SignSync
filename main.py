@@ -7,7 +7,12 @@ if sys.platform.startswith('linux'):
     os.environ["GDK_BACKEND"] = "x11"
 
 
-from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton
+from PySide6.QtWidgets import (
+QApplication, QMainWindow, QWidget, 
+QVBoxLayout, QHBoxLayout, QLabel, 
+QLineEdit, QPushButton, QFrame,
+)
+import vlc
 from PySide6.QtCore import QSize
 
 from intelligent_input import YouTubeURLValidator, YouTubeMetadataExtractor
@@ -28,10 +33,12 @@ class SignSyncApp(QMainWindow):
         row1 = self.get_row1()
         main_layout.addLayout(row1)
 
+        row2 = self.get_row2()
+
         self.customize_status_bar()
     
     def get_row1(self) -> QHBoxLayout:
-        row_layout = QHBoxLayout()
+        row1_layout = QHBoxLayout()
 
         self.label = QLabel("URL:")
         self.url_input = QLineEdit("")
@@ -41,11 +48,11 @@ class SignSyncApp(QMainWindow):
         self.url_input.returnPressed.connect(self.process_url)
         self.fetch_btn.clicked.connect(self.process_url)
 
-        row_layout.addWidget(self.label)
-        row_layout.addWidget(self.url_input)
-        row_layout.addWidget(self.fetch_btn)
+        row1_layout.addWidget(self.label)
+        row1_layout.addWidget(self.url_input)
+        row1_layout.addWidget(self.fetch_btn)
 
-        return row_layout
+        return row1_layout
     
     def process_url(self):
         self.statusBar().clearMessage()
@@ -75,7 +82,44 @@ class SignSyncApp(QMainWindow):
             return
         
         self.green_connected_status()
-            
+
+
+    def get_row2(self) -> QHBoxLayout:
+        row2_layout = QHBoxLayout()
+
+        video_frame = self.get_video_frame()
+
+        row2_layout.addWidget(video_frame)
+
+        avatar_frame = self.get_avatar_frame()
+
+        return row2_layout
+    
+    #Temperory QFrame i will change it later to QWebEngineView
+    def get_avatar_frame(self) -> QFrame:
+        frame = QFrame()
+        frame.setMinimumSize(800,600)
+        return frame
+    
+    def get_video_frame(self) -> QFrame:
+        frame = QFrame()
+        frame.setMinimumSize(800,600)
+
+        if sys.platform.startswith("linux"):
+            self.instance = vlc.Instance("--no-xlib")
+        else:
+            self.instance = vlc.Instance()
+        
+        if self.instance is None:
+            raise RuntimeError("Failed to initialize VLC instance. Ensure VLC is installed")
+
+        self.mediaplayer = self.instance.media_player_new()
+
+        return frame
+    
+
+    
+
         
     
     def green_connected_status(self):
