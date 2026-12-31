@@ -70,7 +70,7 @@ class SignSyncApp(QMainWindow):
         metadata = extractor.extract(normalized_url)
 
         if metadata.get("success") is not True:
-            self.statusBar().showMessage("Error extraction metadata from URL")
+            self.statusBar().showMessage("Error extracting metadata from URL")
             self.red_disconnected_status()
             return
         
