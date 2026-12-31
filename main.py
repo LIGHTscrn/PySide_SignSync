@@ -17,7 +17,7 @@ class SignSyncApp(QMainWindow):
     def __init__(self):
         super().__init__()
         
-        self.setWindowTitle("SignSyncAppliaction")
+        self.setWindowTitle("SignSyncApplication")
         self.setMinimumSize(QSize(640,420))
 
         central_widget = QWidget()
