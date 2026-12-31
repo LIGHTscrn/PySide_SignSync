@@ -55,27 +55,28 @@ class SignSyncApp(QMainWindow):
         if not text:
             self.statusBar().showMessage("Enter URL")
             self.red_disconnected_status()
-        else:
-            validator = YouTubeURLValidator()
-            validation_result = validator.validate(text)
+            return
+        validator = YouTubeURLValidator()
+        validation_result = validator.validate(text)
 
-            if validation_result["valid"] is False:
-                self.statusBar().showMessage("Error parsing URL")
-                self.red_disconnected_status()
-                self.url_input.setText("")
+        if validation_result["valid"] is False:
+            self.statusBar().showMessage("Error parsing URL")
+            self.red_disconnected_status()
+            self.url_input.setText("")
+            return
         
-            elif validation_result["valid"] is True:
-                extractor = YouTubeMetadataExtractor()
-                normalized_url = validation_result["normalized_url"]
+        extractor = YouTubeMetadataExtractor()
+        normalized_url = validation_result["normalized_url"]
 
-                metadata = extractor.extract(normalized_url)
+        metadata = extractor.extract(normalized_url)
 
-                if metadata.get("success") is not True:
-                    self.statusBar().showMessage("Error extraction metadata from URL")
-                    self.url_input.setText("")
-                    self.red_disconnected_status()
-                else:
-                    self.green_connected_status()
+        if metadata.get("success") is not True:
+            self.statusBar().showMessage("Error extraction metadata from URL")
+            self.url_input.setText("")
+            self.red_disconnected_status()
+            return
+        
+        self.green_connected_status()
             
         
     
