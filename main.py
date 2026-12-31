@@ -34,6 +34,7 @@ class SignSyncApp(QMainWindow):
         main_layout.addLayout(row1)
 
         row2 = self.get_row2()
+        main_layout.addLayout(row2)
 
         self.customize_status_bar()
     
@@ -89,21 +90,24 @@ class SignSyncApp(QMainWindow):
 
         video_frame = self.get_video_frame()
 
-        row2_layout.addWidget(video_frame)
-
         avatar_frame = self.get_avatar_frame()
+
+        row2_layout.addWidget(video_frame)
+        row2_layout.addWidget(avatar_frame)
 
         return row2_layout
     
     #Temperory QFrame i will change it later to QWebEngineView
     def get_avatar_frame(self) -> QFrame:
         frame = QFrame()
+        frame.setStyleSheet("background:#F08080;")
         frame.setMinimumSize(800,600)
         return frame
     
     def get_video_frame(self) -> QFrame:
         frame = QFrame()
         frame.setMinimumSize(800,600)
+        frame.setStyleSheet("background:#808080;")
 
         if sys.platform.startswith("linux"):
             self.instance = vlc.Instance("--no-xlib")
