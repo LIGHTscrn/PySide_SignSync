@@ -24,7 +24,7 @@ class SignSyncApp(QMainWindow):
         super().__init__()
         
         self.setWindowTitle("SignSyncApplication")
-        self.setMinimumSize(QSize(640,420))
+        self.setMinimumSize(QSize(1000,600))
 
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
@@ -41,7 +41,7 @@ class SignSyncApp(QMainWindow):
         main_layout.addLayout(row2,6)
 
         row3 = self.get_row3()
-        main_layout.addLayout(row3,2)
+        main_layout.addLayout(row3)
 
         self.customize_status_bar()
     
@@ -67,6 +67,8 @@ class SignSyncApp(QMainWindow):
     def process_url(self):
         self.statusBar().clearMessage()
         self.grey_connecting_status()
+
+        QApplication.processEvents()
 
         text = self.url_input.text().strip()
         if not text:
@@ -164,8 +166,7 @@ class SignSyncApp(QMainWindow):
             self.mediaplayer.pause()
     
     def stop_video(self):
-        if self.mediaplayer.is_playing():
-            self.mediaplayer.stop()
+        self.mediaplayer.stop()
 
 
     
