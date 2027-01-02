@@ -95,6 +95,11 @@ class SignSyncApp(QMainWindow):
         
         self.green_connected_status()
 
+    def toggle_input(self):
+        self.fetch_btn.setEnabled(not self.fetch_btn.isEnabled())
+        self.url_input.setEnabled(not self.url_input.isEnabled())
+
+
 
     def get_row2(self) -> QHBoxLayout:
         row2_layout = QHBoxLayout()
@@ -114,7 +119,7 @@ class SignSyncApp(QMainWindow):
         return row2_layout
 
     
-    #Temperory QFrame i will change it later to QWebEngineView
+    #Temperory QFrame ,i will change it later to QWebEngineView
     def get_avatar_frame(self) -> QFrame:
         frame = QFrame()
         frame.setStyleSheet("background:#F08080;")
