@@ -31,14 +31,17 @@ class SignSyncApp(QMainWindow):
     
         main_layout = QVBoxLayout(central_widget)
 
+        #setup vlc , will probably move to an initialization funciton when more are included
+        self.vlc_setup()
+
         row1 = self.get_row1()
-        main_layout.addLayout(row1)
+        main_layout.addLayout(row1,2)
 
         row2 = self.get_row2()
-        main_layout.addLayout(row2)
+        main_layout.addLayout(row2,6)
 
         row3 = self.get_row3()
-        main_layout.addLayout(row3)
+        main_layout.addLayout(row3,2)
 
         self.customize_status_bar()
     
@@ -122,6 +125,9 @@ class SignSyncApp(QMainWindow):
         frame.setMinimumSize(480,270)
         frame.setStyleSheet("background:#808080;")
 
+        return frame
+
+    def vlc_setup(self):
         if sys.platform.startswith("linux"):
             self.instance = vlc.Instance("--no-xlib")
         else:
@@ -132,7 +138,6 @@ class SignSyncApp(QMainWindow):
 
         self.mediaplayer = self.instance.media_player_new()
 
-        return frame
     
     def get_video_controls(self) -> QHBoxLayout:
         control_layout = QHBoxLayout()
@@ -171,8 +176,7 @@ class SignSyncApp(QMainWindow):
         self.subtitles_label = QLabel("Lorem Ipsum")
         self.subtitles_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.subtitles_label.setWordWrap(True)
-        self.subtitles_label.setMaximumHeight(200)
-        self.subtitles_label.setMinimumHeight(50)
+        self.subtitles_label.setFixedHeight(50)
 
         row3_layout.addWidget(self.subtitles_label)
         return row3_layout
