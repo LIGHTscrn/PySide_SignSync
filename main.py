@@ -13,9 +13,10 @@ QVBoxLayout, QHBoxLayout, QLabel,
 QLineEdit, QPushButton, QFrame,
 )
 import vlc
-from PySide6.QtCore import QSize
+from PySide6.QtCore import QSize, Qt
 
 from intelligent_input import YouTubeURLValidator, YouTubeMetadataExtractor
+
 
 class SignSyncApp(QMainWindow):
 
@@ -36,8 +37,12 @@ class SignSyncApp(QMainWindow):
         row2 = self.get_row2()
         main_layout.addLayout(row2)
 
+        row3 = self.get_row3()
+        main_layout.addLayout(row3)
+
         self.customize_status_bar()
     
+
     def get_row1(self) -> QHBoxLayout:
         row1_layout = QHBoxLayout()
 
@@ -54,6 +59,7 @@ class SignSyncApp(QMainWindow):
         row1_layout.addWidget(self.fetch_btn)
 
         return row1_layout
+
     
     def process_url(self):
         self.statusBar().clearMessage()
@@ -88,25 +94,32 @@ class SignSyncApp(QMainWindow):
     def get_row2(self) -> QHBoxLayout:
         row2_layout = QHBoxLayout()
 
-        video_frame = self.get_video_frame()
+        video_frame_layout = QVBoxLayout()
+
+        self.video_frame = self.get_video_frame()
+        video_controls = self.get_video_controls()
+        video_frame_layout.addWidget(self.video_frame)
+        video_frame_layout.addLayout(video_controls)
 
         avatar_frame = self.get_avatar_frame()
 
-        row2_layout.addWidget(video_frame)
+        row2_layout.addLayout(video_frame_layout)
         row2_layout.addWidget(avatar_frame)
 
         return row2_layout
+
     
     #Temperory QFrame i will change it later to QWebEngineView
     def get_avatar_frame(self) -> QFrame:
         frame = QFrame()
         frame.setStyleSheet("background:#F08080;")
-        frame.setMinimumSize(800,600)
+        frame.setMinimumSize(480,270)
         return frame
+
     
     def get_video_frame(self) -> QFrame:
         frame = QFrame()
-        frame.setMinimumSize(800,600)
+        frame.setMinimumSize(480,270)
         frame.setStyleSheet("background:#808080;")
 
         if sys.platform.startswith("linux"):
@@ -120,6 +133,49 @@ class SignSyncApp(QMainWindow):
         self.mediaplayer = self.instance.media_player_new()
 
         return frame
+    
+    def get_video_controls(self) -> QHBoxLayout:
+        control_layout = QHBoxLayout()
+
+        play = QPushButton("Play")
+        pause = QPushButton("Pause")
+        stop = QPushButton("Stop")
+
+        play.clicked.connect(self.play_video)
+        pause.clicked.connect(self.pause_video)
+        stop.clicked.connect(self.stop_video)
+
+        control_layout.addWidget(play)
+        control_layout.addWidget(pause)
+        control_layout.addWidget(stop)
+
+        return control_layout
+    
+    def play_video(self):
+        self.mediaplayer.play()
+    
+    def pause_video(self):
+        if self.mediaplayer.is_playing():
+            self.mediaplayer.pause()
+    
+    def stop_video(self):
+        if self.mediaplayer.is_playing():
+            self.mediaplayer.stop()
+
+
+    
+    #Returns a horizontal layout containing space for synced subtitles
+    def get_row3(self)-> QHBoxLayout:
+        row3_layout = QHBoxLayout()
+
+        self.subtitles_label = QLabel("Lorem Ipsum")
+        self.subtitles_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.subtitles_label.setWordWrap(True)
+        self.subtitles_label.setMaximumHeight(200)
+        self.subtitles_label.setMinimumHeight(50)
+
+        row3_layout.addWidget(self.subtitles_label)
+        return row3_layout
     
 
     
